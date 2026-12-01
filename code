@@ -1,0 +1,29 @@
+int tempSensor = A0;
+int buzzer = 8;
+float temperature;
+int threshold = 80;
+void setup()
+{
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+void loop()
+{
+  int sensorValue = analogRead(tempSensor);
+  float voltage = sensorValue * (5.0 / 1023.0);
+  temperature = voltage * 100;
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  if (temperature > threshold)
+  {
+    digitalWrite(buzzer, HIGH);
+    Serial.println("WARNING! High Temperature");
+  }
+  else
+  {
+    digitalWrite(buzzer, LOW);
+    Serial.println("Temperature Normal");
+  }
+  delay(1000);
+}
